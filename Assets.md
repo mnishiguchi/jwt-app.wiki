@@ -6,14 +6,15 @@ app/assets/
 ├── config
 │   └── manifest.js
 ├── images
-└── stylesheets            # global styles
-    └── application.scss
-```
+└── stylesheets
+    ├── application.scss   # global scss
+    └── shared             # scss shared with webpacker
+        └── variables.scss
 
-```bash
+
 $ tree app/javascript -I node_modules -L 3
 app/javascript
-├── channels               # for action cable
+├── channels               # action cable
 │   ├── consumer.js
 │   └── index.js
 ├── components             # react components
@@ -22,11 +23,12 @@ app/javascript
 │   │   ├── Contact.jsx
 │   │   ├── Home.jsx
 │   │   ├── NoMatch.jsx
-│   │   └── TopNav.jsx
+│   │   ├── TopNav.jsx
+│   │   └── TopNav.module.scss  # component-specific scss
 │   └── ReactApp.js
-├── js                     # custom javascript
-│   └── index.js
-└── packs                  # entry points for webpack
-    ├── application.js
-    └── server_rendering.js
+├── packs                       # entry points for webpack
+│   ├── application.js
+│   └── server_rendering.js
+└── src                         # custom javascript imported into application.js
+    └── index.js
 ```
